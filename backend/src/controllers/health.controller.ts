@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import mongoose from "mongoose";
+import { sendSuccess } from "../utils/apiResponse";
 
 const DB_STATES: Record<number, string> = {
   0: "disconnected",
@@ -9,8 +10,7 @@ const DB_STATES: Record<number, string> = {
 };
 
 export function getHealth(_req: Request, res: Response): void {
-  res.status(200).json({
-    success: true,
+  sendSuccess(res, {
     status: "ok",
     uptime: process.uptime(),
     database: DB_STATES[mongoose.connection.readyState] || "unknown",
